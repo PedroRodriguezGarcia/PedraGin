@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+color:#001c88;
+background:#fff;
+overflow-x:hidden;
+}
+
+/* BOTÓN IDIOMA */
+
+.langButton{
+position:fixed;
+top:20px;
+right:20px;
+width:50px;
+height:50px;
+border-radius:50%;
+border:none;
+cursor:pointer;
+background:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:10;
+transition:.3s;
+}
+
+.langButton:hover{
+background:#001c88;
+transform:scale(1.1);
+}
+
+.langButton img{
+width:30px;
+height:20px;
+object-fit:cover;
+}
+
+/* MENÚ IDIOMA */
+
+.langMenu{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9;
+}
+
+.langBox{
+background:#fff;
+padding:40px 60px;
+border-radius:14px;
+display:flex;
+flex-direction:column;
+gap:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.langBox button{
+font-size:18px;
+font-weight:600;
+padding:10px 20px;
+border:2px solid #001c88;
+border-radius:10px;
+background:#fff;
+color:#001c88;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:10px;
+transition:.3s;
+}
+
+.langBox button:hover{
+background:#001c88;
+color:#fff;
+transform:scale(1.05);
+}
+
+.langBox img{
+width:30px;
+height:20px;
+object-fit:cover;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:20px 20px 40px;
+}
+
+.decorLine,.decorBottom{
+width:140px;
+height:4px;
+background:#001c88;
+margin:auto;
+border-radius:2px;
+}
+
+.decorLine{margin-bottom:20px;}
+.decorBottom{margin-top:20px;}
+
+.headerImage{
+display:block;
+max-width:100%;
+margin:auto;
+border-radius:8px;
+}
+
+/* TABLA NUTRICIONAL */
+
+.nutrition{
+max-width:720px;
+margin:auto;
+padding:50px 20px;
+border-radius:16px;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+h2{
+font-size:26px;
+font-weight:600;
+text-align:center;
+margin-bottom:28px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+border:3px solid #001c88;
+border-radius:16px;
+overflow:hidden;
+font-size:16px;
+}
+
+th{
+background:#001c88;
+color:#fff;
+padding:12px;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #ccc;
+}
+
+.sub td:first-child{
+padding-left:28px;
+color:#555;
+}
+
+/* QUIÉNES SOMOS */
+
+.aboutUs{
+max-width:720px;
+margin:50px auto;
+padding:40px 20px;
+border-radius:16px;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.aboutText{
+text-align:center;
+}
+
+.aboutText p{
+line-height:1.6;
+margin-bottom:16px;
+}
+
+/* PICTOGRAMAS */
+
+.pictograms{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+padding:50px 10px;
+}
+
+.pic{
+text-align:center;
+width:100px;
+}
+
+.pic img{
+width:100px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="langButton" id="langButton">
+<img src="https://flagcdn.com/es.svg" id="currentFlag">
+</button>
+
+<div class="langMenu" id="langMenu">
+<div class="langBox">
+<button onclick="setLang('es')"><img src="https://flagcdn.com/es.svg"> Español</button>
+<button onclick="setLang('en')"><img src="https://flagcdn.com/gb.svg"> English</button>
+<button onclick="setLang('gl')"><img src="galicia.png"> Galego</button>
+</div>
+</div>
+
+<header>
+<div class="decorLine"></div>
+<img src="titulo.png" class="headerImage">
+<div class="decorBottom"></div>
+</header>
+
+<section class="nutrition">
+
+<h2 data-es="Información nutricional" data-en="Nutritional Information" data-gl="Información nutricional">
+Información nutricional
+</h2>
+
+<table>
+
+<tr>
+<th></th>
+<th data-es="100 ml" data-en="100 ml" data-gl="100 ml">100 ml</th>
+<th data-es="30 ml" data-en="30 ml" data-gl="30 ml">30 ml</th>
+</tr>
+
+<tr>
+<td data-es="Valor energético (kJ/kcal)" data-en="Energy (kJ/kcal)" data-gl="Valor enerxético (kJ/kcal)">Valor energético</td>
+<td>940 / 227</td>
+<td>282 / 68</td>
+</tr>
+
+<tr>
+<td data-es="Grasas (g)" data-en="Fat (g)" data-gl="Graxas (g)">Grasas</td>
+<td>0</td>
+<td>0</td>
+</tr>
+
+<tr class="sub">
+<td data-es="de las cuales saturadas (g)" data-en="of which saturates (g)" data-gl="das cales saturadas (g)">de las cuales saturadas</td>
+<td>0</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td data-es="Hidratos de carbono (g)" data-en="Carbohydrates (g)" data-gl="Hidratos de carbono (g)">Hidratos de carbono</td>
+<td>0</td>
+<td>0</td>
+</tr>
+
+<tr class="sub">
+<td data-es="de los cuales azúcares (g)" data-en="of which sugars (g)" data-gl="dos cales azucres (g)">de los cuales azúcares</td>
+<td>0</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td data-es="Proteínas (g)" data-en="Protein (g)" data-gl="Proteínas (g)">Proteínas</td>
+<td>0</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td data-es="Sal (g)" data-en="Salt (g)" data-gl="Sal (g)">Sal</td>
+<td>0</td>
+<td>0</td>
+</tr>
+
+</table>
+</section>
+
+<section class="aboutUs">
+<div class="aboutText">
+
+<p data-es="Pedra Gin nace en nuestra tierra gallega. Este enclave es fundamental para la elaboración de la ginebra, gracias a nuestra preciada agua."
+data-en="Pedra Gin is born in our Galician land. This location is key for gin production, thanks to our precious water."
+data-gl="Pedra Gin nace na nosa terra galega. Este enclave é fundamental para a elaboración da xenebra, grazas á nosa preciosa auga.">
+Pedra Gin nace en nuestra tierra gallega. Este enclave es fundamental para la elaboración de la ginebra, gracias a nuestra preciada agua.
+</p>
+
+<p data-es="Tanto en boca como en nariz podemos distinguir dos componentes aromáticos predominantes, el enebro y la lima. Esto se consigue con una maceración y posterior destilado."
+data-en="Both on the palate and nose, we can distinguish two predominant aromatic components: juniper and lime. This is achieved through maceration and subsequent distillation."
+data-gl="Tanto en boca como en nariz podemos distinguir dous compoñentes aromáticos predominantes, o enebro e a lima. Isto conséguese con unha maceración e posterior destilación.">
+Tanto en boca como en nariz podemos distinguir dos componentes aromáticos predominantes, el enebro y la lima. Esto se consigue con una maceración y posterior destilado.
+</p>
+
+<p data-es="Pedra Gin combina perfectamente con cortezas de cítricos como el limón, el pomelo, la lima o la naranja, además de con el enebro y con coriandros."
+data-en="Pedra Gin pairs perfectly with citrus peels such as lemon, grapefruit, lime, or orange, as well as with juniper and coriander."
+data-gl="Pedra Gin combina perfectamente con peles de cítricos como o limón, o pomelo, a lima ou a laranxa, ademais do enebro e do coriandro.">
+Pedra Gin combina perfectamente con cortezas de cítricos como el limón, el pomelo, la lima o la naranja, además de con el enebro y con coriandros.
+</p>
+
+</div>
+</section>
+
+<section class="pictograms">
+<div class="pic"><img src="coche.jpg"></div>
+<div class="pic"><img src="menores.png"></div>
+<div class="pic"><img src="embarazada.png"></div>
+<div class="pic"><img src="amarillo.png"></div>
+<div class="pic"><img src="verde.png"></div>
+</section>
+
+<script>
+
+const menu=document.getElementById("langMenu")
+const flag=document.getElementById("currentFlag")
+
+document.getElementById("langButton").onclick=()=>menu.style.display="flex"
+
+function setLang(l){
+
+document.querySelectorAll("[data-es]").forEach(e=>{
+e.innerText=e.dataset[l]
+})
+
+flag.src={
+es:"https://flagcdn.com/es.svg",
+en:"https://flagcdn.com/gb.svg",
+gl:"galicia.png"
+}[l]
+
+menu.style.display="none"
+
+}
+
+</script>
+
+</body>
+</html>
